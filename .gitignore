@@ -1,0 +1,8 @@
+.DS_Store
+.env
+__pycache__/
+.vscode
+pyscript-stubs-main/*
+backend/uploads/*
+.venv
+geminiKey.py

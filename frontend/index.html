@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kursplan prototyp</title>
+
+  <!-- Bootstrap CSS (CDN) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="stylesheet.css">
+</head>
+
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg shadow-sm planpal-navbar" id="top-nav">
+    <div class="container">
+      <span class="navbar-brand fw-semibold mx-auto text-dark">Kursplan prototyp</span>
+    </div>
+  </nav>
+
+  <!-- ===== Screen 1: Upload ===== -->
+  <div id="screen-upload" class="screen">
+    <main class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+
+          <div class="card upload-card shadow-sm">
+            <div class="card-body p-4 p-md-5 text-center">
+
+              <h1 class="h5 mb-1 fw-semibold">Ladda upp kursplan</h1>
+              <p class="text-muted mb-4" id="errorText">Format som stöds: PDF</p>
+
+              <form id="uploadForm" class="text-start">
+                <label for="fileInput" class="form-label fw-semibold">Välj fil</label>
+                <input class="form-control form-control-lg" type="file" id="fileInput" accept=".pdf">
+                <div class="d-grid gap-2 mt-4">
+                  <button type="submit" class="btn btn-dark btn-lg">Ladda upp</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== Screen 2: Loader ===== -->
+  <div id="screen-loader" class="screen d-none">
+    <div class="d-flex align-items-center justify-content-center h-100">
+      <div class="text-center">
+        <div id="loader" class="mx-auto mb-3"></div>
+        <div id="loader-status" class="text-white">Laddar...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Screen 3: Results (feedback left, PDF right) ===== -->
+  <div id="screen-split" class="screen d-none">
+
+    <div class="ai-warning">
+      <p class="mb-0">AI kan göra misstag. Granska alltid resultaten kritiskt.</p>
+      <button type="button" id="newUploadButton" class="btn btn-sm btn-outline-dark">
+        Ladda upp ny kursplan
+      </button>
+    </div>
+
+    <div class="split-body">
+      <div class="split-left">
+        <div id="feedback-container" class="p-4"></div>
+      </div>
+      <div class="split-right" id="pdf-div"></div>
+    </div>
+  </div>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-4.0.0.js"
+          integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U="
+          crossorigin="anonymous"></script>
+
+  <script type="module" src="./upload.js"></script>
+</body>
+</html>

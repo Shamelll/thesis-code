@@ -1,0 +1,141 @@
+:root {
+  --nav-h: 56px;
+  --brand: #f2d000;
+  --error: #e74c3c;
+  --error-text: #c0392b;
+  --ok: #2ecc71;
+  --ok-text: #27ae60;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.planpal-navbar {
+  background-color: var(--brand);
+  height: var(--nav-h);
+}
+
+.upload-card {
+  border-radius: 16px;
+  border: 2px dashed rgba(0, 0, 0, 0.15);
+  background: #fff;
+}
+
+/* Loader and results cover the page under the navbar */
+.screen {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  width: 100%;
+  height: calc(100vh - var(--nav-h));
+  z-index: 1500;
+}
+
+/* The upload screen is a normal page, not an overlay */
+#screen-upload {
+  position: relative;
+  top: 0;
+  height: auto;
+  z-index: auto;
+}
+
+/* Loader */
+#screen-loader {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+#loader {
+  width: 96px;
+  height: 96px;
+  border: 12px solid #f3f3f3;
+  border-top: 12px solid var(--brand);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Results: warning bar on top, feedback and PDF side by side below */
+#screen-split {
+  display: flex;
+  flex-direction: column;
+  background: #f8f9fa;
+}
+
+.ai-warning {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-shrink: 0;
+  min-height: 56px;
+  padding: 0 1rem;
+  background-color: #fff3cd;
+  border-bottom: 1px solid #e0c36c;
+  color: #664d03;
+  font-size: 1.1rem;
+  font-style: oblique;
+}
+
+.split-body {
+  display: flex;
+  flex: 1;
+  min-height: 0; /* lets the children scroll instead of growing */
+}
+
+.split-left,
+.split-right {
+  flex: 1;
+  min-width: 0;
+}
+
+.split-left {
+  overflow-y: auto;
+}
+
+/* Feedback cards */
+.split-block {
+  background: white;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.split-block h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.split-block p {
+  font-size: 0.875rem;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.split-block.has-errors { border-left: 4px solid var(--error); }
+.split-block.has-errors h3 { color: var(--error-text); }
+
+.split-block.no-errors { border-left: 4px solid var(--ok); }
+.split-block.no-errors h3 { color: var(--ok-text); }
+
+/* Stack feedback above the PDF on narrow screens */
+@media (max-width: 767px) {
+  .split-body {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .split-left {
+    overflow-y: visible;
+  }
+
+  .split-right {
+    min-height: 80vh;
+  }
+}
